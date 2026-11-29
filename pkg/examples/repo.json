@@ -1,0 +1,10 @@
+{
+  "repo": "example",
+  "packages": [
+    {
+      "name": "termtimer",
+      "version": "1.0.0",
+      "url": "https://example.com/fpkg/termtimer-1.0.0.fpkg"
+    }
+  ]
+}
