@@ -6,6 +6,10 @@ fpkg_status_t fpkg_list(fpkg_ctx_t *ctx, fpkg_pkg_info_t *out, size_t cap, size_
     return db_list(ctx, out, cap, out_len);
 }
 
+int fpkg_is_installed(fpkg_ctx_t *ctx, const char *pkg) {
+    return db_has(ctx, pkg);
+}
+
 fpkg_status_t fpkg_info(fpkg_ctx_t *ctx, const char *pkg, fpkg_pkg_info_t *info, char ***files, size_t *file_count) {
     size_t n = 0;
     fpkg_status_t st = db_list(ctx, NULL, 0, &n);

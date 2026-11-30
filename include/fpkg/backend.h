@@ -59,6 +59,7 @@ fpkg_status_t fpkg_upgrade(fpkg_ctx_t *ctx);
 
 /* list */
 fpkg_status_t fpkg_list(fpkg_ctx_t *ctx, fpkg_pkg_info_t *out, size_t cap, size_t *out_len);
+int fpkg_is_installed(fpkg_ctx_t *ctx, const char *pkg);
 fpkg_status_t fpkg_info(fpkg_ctx_t *ctx, const char *pkg, fpkg_pkg_info_t *info, char ***files, size_t *file_count);
 void fpkg_free_filelist(char **files, size_t count);
 void fpkg_free_pkg_list(fpkg_pkg_info_t *pkgs);
