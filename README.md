@@ -42,7 +42,7 @@ Commands that write to the package database (`install`, `remove`, `fetch`, `upda
 # How to install?
 You are able to install FeverPKG on Fever Linux via running this command in your terminal:
 ```
-git clone https://git.kenraaliskuutteri.org/kenraaliskuutteri/FPKG.git
+git clone https://github.com/kenraaliskuutteri/FPKG.git
 cd FeverPKG
 make
 ```
