@@ -161,6 +161,11 @@ static int walk(const char *src, const char *dst, char ***files, size_t *count) 
                 continue;
             }
 
+            /* Keep the source mode so installed programs stay executable. */
+            struct stat sb;
+            if (stat(s, &sb) == 0)
+                chmod(t, sb.st_mode & 07777);
+
             char **nf = realloc(*files, sizeof(char *) * ((*count) + 1));
             if (!nf) {
                 ok = 0;

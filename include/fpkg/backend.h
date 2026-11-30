@@ -50,6 +50,7 @@ fpkg_status_t fpkg_open_db(fpkg_ctx_t *ctx);
 
 /* operations */
 fpkg_status_t fpkg_install_fpkg(fpkg_ctx_t *ctx, const char *fpkg_file);
+fpkg_status_t fpkg_install_dir(fpkg_ctx_t *ctx, const char *dir);
 fpkg_status_t fpkg_install_pkg(fpkg_ctx_t *ctx, const char *package_name);
 fpkg_status_t fpkg_remove(fpkg_ctx_t *ctx, const char *package_name);
 fpkg_status_t fpkg_fetch(fpkg_ctx_t *ctx, const char *package_name, char *out_path, size_t outsz);

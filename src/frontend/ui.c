@@ -24,8 +24,8 @@ void ui_init(const ui_opts_t *o) {
     g_quiet = o ? o->quiet : 0;
 }
 
-static void vmsg(const char *tag, const char *code, const char *fmt, va_list ap) {
-    fprintf(stderr, "%s%s%s ", cc(code), tag, cc(C_RESET));
+static void vmsg(const char *prefix, const char *code, const char *fmt, va_list ap) {
+    fprintf(stderr, "%s%s%s", cc(code), prefix, cc(C_RESET));
     vfprintf(stderr, fmt, ap);
     fputc('\n', stderr);
 }
@@ -41,7 +41,7 @@ void ui_out(const char *fmt, ...) {
 void ui_ok(const char *fmt, ...) {
     va_list ap;
     va_start(ap, fmt);
-    vmsg("ok", C_GREEN, fmt, ap);
+    vmsg("FPKG: ", C_GREEN, fmt, ap);
     va_end(ap);
 }
 
@@ -49,7 +49,7 @@ void ui_info(const char *fmt, ...) {
     if (g_quiet) return;
     va_list ap;
     va_start(ap, fmt);
-    vmsg("i", C_BLUE, fmt, ap);
+    vmsg("FPKG: ", C_BLUE, fmt, ap);
     va_end(ap);
 }
 
@@ -57,21 +57,21 @@ void ui_status(const char *fmt, ...) {
     if (g_quiet) return;
     va_list ap;
     va_start(ap, fmt);
-    vmsg("->", C_CYAN, fmt, ap);
+    vmsg("FPKG: ", C_CYAN, fmt, ap);
     va_end(ap);
 }
 
 void ui_warn(const char *fmt, ...) {
     va_list ap;
     va_start(ap, fmt);
-    vmsg("!", C_YELLOW, fmt, ap);
+    vmsg("FPKG: Warning: ", C_YELLOW, fmt, ap);
     va_end(ap);
 }
 
 void ui_error(const char *fmt, ...) {
     va_list ap;
     va_start(ap, fmt);
-    vmsg("x", C_RED, fmt, ap);
+    vmsg("FPKG: Error: ", C_RED, fmt, ap);
     va_end(ap);
 }
 
@@ -110,16 +110,17 @@ void ui_table(size_t cols, const char *const *rows, size_t nrows) {
 }
 
 int ui_confirm(const char *fmt, ...) {
+    fprintf(stderr, "%sFPKG: %s", cc(C_YELLOW), cc(C_RESET));
     va_list ap;
     va_start(ap, fmt);
     vfprintf(stderr, fmt, ap);
     va_end(ap);
-    fprintf(stderr, "%s [y/N]%s ", cc(C_YELLOW), cc(C_RESET));
+    fprintf(stderr, " %s[Y/n]%s ", cc(C_YELLOW), cc(C_RESET));
     fflush(stderr);
 
     char buf[16];
     if (!fgets(buf, sizeof(buf), stdin)) return 0;
-    return buf[0] == 'y' || buf[0] == 'Y';
+    return buf[0] == '\n' || buf[0] == 'y' || buf[0] == 'Y';
 }
 
 void ui_banner(void) {

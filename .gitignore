@@ -1,4 +1,7 @@
 feverpkg
+FPKG
+fpkg-tester
+termtimer
 build/
 *.o
 

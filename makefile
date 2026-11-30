@@ -2,7 +2,7 @@ CC = gcc
 CFLAGS = -Wall -Wextra -O2 -std=c11 -D_DEFAULT_SOURCE -Iinclude -Isrc/backend -Isrc/common
 VERSION = Fever-PKG
 
-TARGET = feverpkg
+TARGET = FPKG
 
 SRC = \
 src/frontend/main.c \
@@ -28,6 +28,6 @@ $(TARGET): $(SRC)
 	$(CC) $(CFLAGS) $(SRC) -o $(TARGET)
 
 clean:
-	rm -f $(TARGET) *.o
+	rm -f $(TARGET) feverpkg *.o
 
 .PHONY: all clean

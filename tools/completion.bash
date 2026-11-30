@@ -1,4 +1,4 @@
-_feverpkg() {
+_FPKG() {
     local cur prev
     cur="${COMP_WORDS[COMP_CWORD]}"
     prev="${COMP_WORDS[COMP_CWORD-1]}"
@@ -21,7 +21,7 @@ _feverpkg() {
         install|fetch|info|remove|show)
             COMPREPLY=( $(compgen -f -X '!*.fpkg' -- "$cur") )
             if [ -n "${FPKG_REPO:-}" ]; then
-                COMPREPLY+=( $(compgen -W "$(feverpkg search 2>/dev/null | cut -d' ' -f1)" -- "$cur") )
+                COMPREPLY+=( $(compgen -W "$(FPKG search 2>/dev/null | cut -d' ' -f1)" -- "$cur") )
             fi
             return
             ;;
@@ -33,4 +33,4 @@ _feverpkg() {
     COMPREPLY=( $(compgen -W "--help --version --yes --quiet --color --no-color" -- "$cur") )
 }
 
-complete -F _feverpkg feverpkg
+complete -F _FPKG FPKG

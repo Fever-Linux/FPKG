@@ -1,6 +1,6 @@
 {
   "name": "fastfetch",
   "version": "2.59.0",
-  "prefix": "termtimer",
+  "prefix": "/",
   "description": "Fastfetch - Example package for FeverPKG"
 }

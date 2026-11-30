@@ -3,38 +3,40 @@ FeverPKG is a Fever package manager that installs `.fpkg` packages. An `.fpkg` f
 
 # How to use?
 ```
-feverpkg install <file.fpkg>|<package>
+FPKG install <file.fpkg|<dir>|<package>
 
-feverpkg remove <package>
+FPKG remove <package>
 
-feverpkg list
+FPKG list
 
-feverpkg info <package>
+FPKG info <package>
 
-feverpkg fetch <package>
+FPKG fetch <package>
 
-feverpkg search [query]
+FPKG search [query]
 
-feverpkg show <package>
+FPKG show <package>
 
-feverpkg update
+FPKG update
 
-feverpkg upgrade
+FPKG upgrade
 
-feverpkg help [command]
+FPKG help [command]
 
-feverpkg --help
+FPKG --help
 
-feverpkg --version
+FPKG --version
 ```
 Commands that write to the package database (`install`, `remove`, `fetch`, `update`, `upgrade`) need root. `list`, `info`, `search`, `show` and `help` work as a normal user. For sandbox testing, point `FPKG_DB_ROOT` at a writable directory and set `FPKG_TEST_MODE=1`.
+
+`install` accepts a built `.fpkg` archive, a package name from the repo, or a package directory. A package directory contains an `fpkg.json` manifest plus a `payload/` directory (the examples use `files/`) with the tree to install.
 # Options
 - `-y, --yes` - assume yes for prompts (e.g. `remove`)
 - `-q, --quiet` - suppress informational output
 - `--color[=WHEN]` - color output: `auto`, `always`, `never`
 - `--no-color` - disable color output (same as `NO_COLOR=1`)
 # Environment
-- `FPKG_DB_ROOT` - custom database location (default `/var/lib/feverpkg`)
+- `FPKG_DB_ROOT` - custom database location (default `/var/lib/FPKG`)
 - `FPKG_REPO` - package index file or URL (needed for `install <package>`, `fetch`, `update`, `upgrade`, `search`, `show`)
 - `FPKG_TEST_MODE=1` - bypass the root check (for sandbox testing)
 - `FPKG_VERBOSE=1` - enable debug logging
@@ -46,6 +48,7 @@ git clone https://github.com/kenraaliskuutteri/FPKG.git
 cd FeverPKG
 make
 ```
+The build produces the `FPKG` binary. Run it from the checkout with `./FPKG` or install it into your `PATH`.
 Bash completion is available via:
 ```
 source tools/completion.bash

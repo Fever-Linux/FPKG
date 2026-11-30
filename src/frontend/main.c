@@ -27,7 +27,7 @@ int main(int argc, char **argv) {
     while ((c = getopt_long(argc, argv, "hVyq", long_opts, NULL)) != -1) {
         switch (c) {
         case 'h': cli_help(NULL); return 0;
-        case 'V': printf("%s\n", FPKG_VERSION); return 0;
+        case 'V': printf("FPKG %s\n", FPKG_VERSION); return 0;
         case 'y': opts.yes = 1; break;
         case 'q': quiet = 1; break;
         case 'c': color_opt = 1; color_when = optarg; break;
@@ -44,7 +44,7 @@ int main(int argc, char **argv) {
                 || !strcmp(color_when, "auto")
                 || !strcmp(color_when, "always");
         if (color_when && strcmp(color_when, "auto") && strcmp(color_when, "always") && strcmp(color_when, "never")) {
-            fprintf(stderr, "feverpkg: invalid --color value: %s\n", color_when);
+            fprintf(stderr, "FPKG: Error: invalid --color value: %s\n", color_when);
             return 2;
         }
     } else {
@@ -60,7 +60,7 @@ int main(int argc, char **argv) {
     fpkg_ctx_t ctx;
     fpkg_status_t st = fpkg_init(&ctx, db_root, verbose);
     if (st != FPKG_OK) {
-        ui_error("init: %s", fpkg_strerror(st));
+        ui_error("Could not initialize: %s", fpkg_strerror(st));
         return 1;
     }
 

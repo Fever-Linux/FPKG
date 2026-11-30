@@ -1,7 +1,7 @@
 {
   "name": "termtimer",
   "version": "1.0.0",
-  "prefix": "termtimer",
+  "prefix": "/",
   "deps": [],
   "description": "A Terminal based ASCII Timer - Example package for FeverPKG"
 }

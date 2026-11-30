@@ -7,6 +7,7 @@ Working:
 - Global options: `-y/--yes`, `-q/--quiet`, `--color[=WHEN]`, `--no-color`, `NO_COLOR`
 - Frontend split into `main.c` (options + init), `cli.c` (command table + dispatch), `ui.c` (status/ok/warn/error tags, tables, confirm prompt, banner, color handling)
 - Backend library: init, install, remove, list, info, update, upgrade, fetch, all backed by a flat-file db under `FPKG_DB_ROOT`
+- Local installs from a `.fpkg` archive or from a package directory (`fpkg.json` + `payload/`, or `files/` in the examples)
 - `.fpkg` format: tar archive containing `fpkg.json` (name, version, prefix, deps, optional payload checksum) + `payload/`
 - In-tree tar reader (`src/common/tar.c`): ustar, GNU longname, PAX, symlinks/hardlinks, path-traversal rejection
 - In-tree JSON parser (`src/common/json.c`) and SHA-256 (`src/common/sha256.c`)
