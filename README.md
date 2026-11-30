@@ -21,14 +21,13 @@ feverpkg update
 
 feverpkg upgrade
 
-feverpkg ascii
-
 feverpkg help [command]
 
 feverpkg --help
 
 feverpkg --version
 ```
+Commands that write to the package database (`install`, `remove`, `fetch`, `update`, `upgrade`) need root. `list`, `info`, `search`, `show` and `help` work as a normal user. For sandbox testing, point `FPKG_DB_ROOT` at a writable directory and set `FPKG_TEST_MODE=1`.
 # Options
 - `-y, --yes` - assume yes for prompts (e.g. `remove`)
 - `-q, --quiet` - suppress informational output

@@ -1,11 +1,16 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#include <errno.h>
 #include "backend_internal.h"
 
 int util_is_root(void) {
     if (getenv("FPKG_TEST_MODE")) return 1;
     return geteuid() == 0;
+}
+
+fpkg_status_t util_errno_status(void) {
+    return (errno == EACCES || errno == EPERM) ? FPKG_ERR_PERMISSION : FPKG_ERR_IO;
 }
 
 int fpkg_version_compare(const char *a, const char *b) {

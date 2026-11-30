@@ -173,14 +173,6 @@ static int cmd_upgrade(fpkg_ctx_t *ctx, int argc, char **argv) {
     return 0;
 }
 
-static int cmd_ascii(fpkg_ctx_t *ctx, int argc, char **argv) {
-    (void)ctx;
-    (void)argc;
-    (void)argv;
-    ui_banner();
-    return 0;
-}
-
 static int cmd_help(fpkg_ctx_t *ctx, int argc, char **argv) {
     (void)ctx;
     cli_help(argc ? argv[0] : NULL);
@@ -192,22 +184,22 @@ typedef struct {
     const char *usage;
     const char *desc;
     int min_args;
+    int needs_db;
     int (*run)(fpkg_ctx_t *, int, char **);
 } cli_cmd_t;
 
 static const cli_cmd_t commands[] = {
-    { "install", "install <file>.fpkg|<package>", "install an fpkg file or package from repo", 1, cmd_install },
-    { "remove",  "remove <package>",              "remove an installed package", 1, cmd_remove },
-    { "list",    "list",                          "list installed packages", 0, cmd_list },
-    { "info",    "info <package>",                "show details of an installed package", 1, cmd_info },
-    { "fetch",   "fetch <package>",               "download a package into the cache", 1, cmd_fetch },
-    { "search",  "search [query]",                "search the repository", 0, cmd_search },
-    { "show",    "show <package>",                "show repo metadata for a package", 1, cmd_show },
-    { "update",  "update",                        "check for available updates", 0, cmd_update },
-    { "upgrade", "upgrade",                       "upgrade all installed packages", 0, cmd_upgrade },
-    { "ascii",   "ascii",                         "print the banner", 0, cmd_ascii },
-    { "help",    "help [command]",                "show help", 0, cmd_help },
-    { NULL, NULL, NULL, 0, NULL }
+    { "install", "install <file>.fpkg|<package>", "install an fpkg file or package from repo", 1, 1, cmd_install },
+    { "remove",  "remove <package>",              "remove an installed package", 1, 1, cmd_remove },
+    { "list",    "list",                          "list installed packages", 0, 0, cmd_list },
+    { "info",    "info <package>",                "show details of an installed package", 1, 0, cmd_info },
+    { "fetch",   "fetch <package>",               "download a package into the cache", 1, 1, cmd_fetch },
+    { "search",  "search [query]",                "search the repository", 0, 0, cmd_search },
+    { "show",    "show <package>",                "show repo metadata for a package", 1, 0, cmd_show },
+    { "update",  "update",                        "check for available updates", 0, 1, cmd_update },
+    { "upgrade", "upgrade",                       "upgrade all installed packages", 0, 1, cmd_upgrade },
+    { "help",    "help [command]",                "show help", 0, 0, cmd_help },
+    { NULL, NULL, NULL, 0, 0, NULL }
 };
 
 static const char *cmd_usage(const char *cmd) {
@@ -230,7 +222,7 @@ void cli_help(const char *cmd) {
     }
     printf(
         "FeverPKG %s\n"
-        "Fever package manager for .fpkg files\n\n"
+        "Fever package manager for Fever Linux\n\n"
         "Usage: feverpkg <command> [options] [args]\n\n"
         "Commands:\n",
         FPKG_VERSION);
@@ -260,6 +252,13 @@ int cli_run(fpkg_ctx_t *ctx, const cli_opts_t *opts, int argc, char **argv) {
         if (argc - 1 < c->min_args) {
             ui_error("usage: %s", c->usage);
             return 2;
+        }
+        if (c->needs_db) {
+            fpkg_status_t st = fpkg_open_db(ctx);
+            if (st != FPKG_OK) {
+                ui_error("init: %s", fpkg_strerror(st));
+                return 1;
+            }
         }
         return c->run(ctx, argc - 1, &argv[1]);
     }

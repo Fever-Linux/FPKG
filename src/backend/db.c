@@ -13,10 +13,10 @@ static void path(char *out, const fpkg_ctx_t *ctx, const char *sub) {
 static void filelist_path(char *out, const fpkg_ctx_t *ctx, const char *pkg);
 
 fpkg_status_t db_init(const fpkg_ctx_t *ctx) {
-    if (fs_mkdir_p(ctx->db_root) != 0) return FPKG_ERR_IO;
+    if (fs_mkdir_p(ctx->db_root) != 0) return util_errno_status();
     char f[600];
     path(f, ctx, "files");
-    if (fs_mkdir_p(f) != 0) return FPKG_ERR_IO;
+    if (fs_mkdir_p(f) != 0) return util_errno_status();
     return FPKG_OK;
 }
 

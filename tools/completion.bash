@@ -3,7 +3,7 @@ _feverpkg() {
     cur="${COMP_WORDS[COMP_CWORD]}"
     prev="${COMP_WORDS[COMP_CWORD-1]}"
 
-    local commands="install remove list info fetch search show update upgrade ascii help"
+    local commands="install remove list info fetch search show update upgrade help"
 
     case "$prev" in
         help)

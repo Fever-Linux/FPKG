@@ -58,6 +58,7 @@ fpkg_status_t fpkg_repo_load(const fpkg_ctx_t *ctx, fpkg_repo_t *repo) {
     char local[600];
     int remote = is_url(ctx->repo);
     if (remote) {
+        if (fs_mkdir_p(ctx->cache) != 0) return util_errno_status();
         snprintf(local, sizeof(local), "%s/repo-index.json", ctx->cache);
         if (exec_download(ctx->repo, local) != 0)
             return FPKG_ERR_NETWORK;
@@ -128,6 +129,7 @@ const fpkg_repo_pkg_t *fpkg_repo_find(const fpkg_repo_t *repo, const char *name)
 
 fpkg_status_t repo_download(const fpkg_ctx_t *ctx, const fpkg_repo_pkg_t *pkg, char *out_path, size_t outsz) {
     char local[800];
+    if (fs_mkdir_p(ctx->cache) != 0) return util_errno_status();
     snprintf(local, sizeof(local), "%.520s/%.120s-%.60s.fpkg", ctx->cache, pkg->name, pkg->version);
 
     if (is_url(pkg->url)) {

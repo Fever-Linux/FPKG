@@ -46,6 +46,7 @@ int tar_extract(const char *archive, const char *dst, char *sum_out);
 
 /* util */
 int util_is_root(void);
+fpkg_status_t util_errno_status(void);
 
 /* repo */
 fpkg_status_t repo_download(const fpkg_ctx_t *ctx, const fpkg_repo_pkg_t *pkg, char *out_path, size_t outsz);

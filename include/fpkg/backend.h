@@ -46,6 +46,7 @@ typedef struct {
 
 /* lifecycle */
 fpkg_status_t fpkg_init(fpkg_ctx_t *ctx, const char *db_root, int verbose);
+fpkg_status_t fpkg_open_db(fpkg_ctx_t *ctx);
 
 /* operations */
 fpkg_status_t fpkg_install_fpkg(fpkg_ctx_t *ctx, const char *fpkg_file);

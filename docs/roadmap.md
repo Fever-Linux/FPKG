@@ -3,7 +3,7 @@
 ## Current state (as of this doc)
 
 Working:
-- CLI: `install`, `remove`, `list`, `info`, `fetch`, `search`, `show`, `update`, `upgrade`, `ascii`, `help`, `--help`, `--version`
+- CLI: `install`, `remove`, `list`, `info`, `fetch`, `search`, `show`, `update`, `upgrade`, `help`, `--help`, `--version`
 - Global options: `-y/--yes`, `-q/--quiet`, `--color[=WHEN]`, `--no-color`, `NO_COLOR`
 - Frontend split into `main.c` (options + init), `cli.c` (command table + dispatch), `ui.c` (status/ok/warn/error tags, tables, confirm prompt, banner, color handling)
 - Backend library: init, install, remove, list, info, update, upgrade, fetch, all backed by a flat-file db under `FPKG_DB_ROOT`

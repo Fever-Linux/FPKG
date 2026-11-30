@@ -20,10 +20,20 @@ fpkg_status_t fpkg_init(fpkg_ctx_t *ctx, const char *db_root, int verbose) {
     else
         ctx->repo[0] = 0;
 
+    return FPKG_OK;
+}
+
+/* Create the database and cache directories and make sure they are writable.
+   Only commands that need the database call this, so read-only commands
+   (help, list, ...) keep working without root access. */
+fpkg_status_t fpkg_open_db(fpkg_ctx_t *ctx) {
     fpkg_status_t st = db_init(ctx);
     if (st != FPKG_OK) return st;
-    if (fs_mkdir_p(ctx->cache) != 0) return FPKG_ERR_IO;
+    if (fs_mkdir_p(ctx->cache) != 0) return util_errno_status();
 
+    int fd = db_lock(ctx);
+    if (fd < 0) return util_errno_status();
+    db_unlock(fd);
     return FPKG_OK;
 }
 
