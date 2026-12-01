@@ -9,6 +9,7 @@ static int exec_download(const char *url, const char *out) {
     pid_t pid = fork();
     if (pid == 0) {
         execlp("curl", "curl", "-fsSL", "-o", out, url, (char *)NULL);
+        execlp("wget2", "wget2", "-q", "-O", out, url, (char *)NULL);
         execlp("wget", "wget", "-q", "-O", out, url, (char *)NULL);
         _exit(127);
     }
