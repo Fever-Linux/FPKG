@@ -58,17 +58,28 @@ fpkg_status_t fpkg_repo_load(const fpkg_ctx_t *ctx, fpkg_repo_t *repo) {
 
     char local[600];
     int remote = is_url(ctx->repo);
+    int temp_file = 0;
     if (remote) {
-        if (fs_mkdir_p(ctx->cache) != 0) return util_errno_status();
-        snprintf(local, sizeof(local), "%s/repo-index.json", ctx->cache);
-        if (exec_download(ctx->repo, local) != 0)
+        if (fs_mkdir_p(ctx->cache) == 0 && access(ctx->cache, W_OK) == 0) {
+            snprintf(local, sizeof(local), "%s/repo-index.json", ctx->cache);
+        } else {
+            snprintf(local, sizeof(local), "%s", FPKG_TMP_TEMPLATE);
+            int fd = mkstemp(local);
+            if (fd < 0) return util_errno_status();
+            close(fd);
+            temp_file = 1;
+        }
+        if (exec_download(ctx->repo, local) != 0) {
+            if (temp_file) unlink(local);
             return FPKG_ERR_NETWORK;
+        }
     } else {
         snprintf(local, sizeof(local), "%s", ctx->repo);
     }
 
     size_t len = 0;
     char *buf = read_all(local, &len);
+    if (temp_file) unlink(local);
     if (!buf) return remote ? FPKG_ERR_NETWORK : FPKG_ERR_IO;
 
     char err[128];

@@ -3,6 +3,10 @@
 
 #include <stddef.h>
 
+#ifndef FPKG_DEFAULT_REPO
+#define FPKG_DEFAULT_REPO "https://mirror.kenraaliskuutteri.org/repo.json"
+#endif
+
 typedef enum {
     FPKG_OK = 0,
     FPKG_ERR_UNKNOWN,

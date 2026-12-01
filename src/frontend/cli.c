@@ -147,7 +147,13 @@ static int cmd_search(fpkg_ctx_t *ctx, int argc, char **argv) {
     const char *q = argv[0];
     fpkg_repo_t repo;
     fpkg_status_t st = fpkg_repo_load(ctx, &repo);
-    if (st != FPKG_OK) { ui_error("Could not search repository: %s (set FPKG_REPO)", fpkg_strerror(st)); return 1; }
+    if (st != FPKG_OK) {
+        if (!ctx->repo[0])
+            ui_error("Could not search repository: %s (set FPKG_REPO)", fpkg_strerror(st));
+        else
+            ui_error("Could not search repository (%s): %s", ctx->repo, fpkg_strerror(st));
+        return 1;
+    }
 
     size_t cap = repo.count, k = 0;
     const fpkg_repo_pkg_t **match = malloc(sizeof(*match) * (cap ? cap : 1));
@@ -170,7 +176,13 @@ static int cmd_show(fpkg_ctx_t *ctx, int argc, char **argv) {
     if (argc < 1) { ui_error("usage: FPKG %s", cmd_usage("show")); return 2; }
     fpkg_repo_t repo;
     fpkg_status_t st = fpkg_repo_load(ctx, &repo);
-    if (st != FPKG_OK) { ui_error("Could not load repository: %s (set FPKG_REPO)", fpkg_strerror(st)); return 1; }
+    if (st != FPKG_OK) {
+        if (!ctx->repo[0])
+            ui_error("Could not load repository: %s (set FPKG_REPO)", fpkg_strerror(st));
+        else
+            ui_error("Could not load repository (%s): %s", ctx->repo, fpkg_strerror(st));
+        return 1;
+    }
     const fpkg_repo_pkg_t *rp = fpkg_repo_find(&repo, argv[0]);
     if (!rp) { ui_error("Could not find %s package", argv[0]); fpkg_repo_free(&repo); return 1; }
     ui_field("name", rp->name);
@@ -274,6 +286,7 @@ void cli_help(const char *cmd) {
         "\nEnvironment:\n"
         "  FPKG_DB_ROOT=/custom/db/root\n"
         "  FPKG_REPO=/path/to/repo.json or https://host/repo.json\n"
+        "                        (default: " FPKG_DEFAULT_REPO ")\n"
         "  FPKG_TEST_MODE=1      bypass root check for sandbox testing\n"
         "  NO_COLOR=1            disable color output\n"
     );

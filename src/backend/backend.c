@@ -15,10 +15,7 @@ fpkg_status_t fpkg_init(fpkg_ctx_t *ctx, const char *db_root, int verbose) {
     snprintf(ctx->cache, sizeof(ctx->cache), "%s/cache", root);
 
     const char *repo = getenv("FPKG_REPO");
-    if (repo)
-        snprintf(ctx->repo, sizeof(ctx->repo), "%s", repo);
-    else
-        ctx->repo[0] = 0;
+    snprintf(ctx->repo, sizeof(ctx->repo), "%s", repo ? repo : FPKG_DEFAULT_REPO);
 
     return FPKG_OK;
 }

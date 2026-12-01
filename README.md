@@ -37,7 +37,7 @@ Commands that write to the package database (`install`, `remove`, `fetch`, `upda
 - `--no-color` - disable color output (same as `NO_COLOR=1`)
 # Environment
 - `FPKG_DB_ROOT` - custom database location (default `/var/lib/FPKG`)
-- `FPKG_REPO` - package index file or URL (needed for `install <package>`, `fetch`, `update`, `upgrade`, `search`, `show`)
+- `FPKG_REPO` - package index file or URL (default `https://mirror.kenraaliskuutteri.org/repo.json`)
 - `FPKG_TEST_MODE=1` - bypass the root check (for sandbox testing)
 - `FPKG_VERBOSE=1` - enable debug logging
 - `NO_COLOR=1` - disable color output
